@@ -7,11 +7,13 @@ import { join } from "node:path";
 // the collision of office IT life and the supernatural, in one read,
 // no pun that needs a second look. Fresh angle: no root access, no
 // reboot, no Wi-Fi password — the haunted part is the ticket queue.
-// Fail fast if the text ever drifts outside the gate instead of
-// writing an invalid entry.
+// The gate is the whole game: a sign must fit on one printed sheet.
+// Read it aloud: a tired sysadmin at 3am should get it on the first pass.
 const ENTRY = "DO NOT ENTER. The ghost in here closed your ticket as 'working as intended.'";
-if (ENTRY.length < 1 || ENTRY.length > 120 || ENTRY.trim().length === 0) {
-  throw new Error(`entry.txt must be 1-120 non-blank characters, got ${ENTRY.length}`);
+const MIN_CHARS = 1;
+const MAX_CHARS = 120;
+if (ENTRY.length < MIN_CHARS || ENTRY.length > MAX_CHARS || ENTRY.trim().length === 0) {
+  throw new Error(`entry.txt must be ${MIN_CHARS}-${MAX_CHARS} non-blank characters, got ${ENTRY.length}`);
 }
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
